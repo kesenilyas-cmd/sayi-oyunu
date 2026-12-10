@@ -112,7 +112,7 @@ T(0,"RIFF");N(4,836,4);T(8,"WAVEfmt ");N(16,16,4);N(20,1,2);N(22,1,2);N(24,8000,
 window._sil=new Audio("data:audio/wav;base64,"+btoa(String.fromCharCode(...d)));window._sil.loop=true;window._sil.play().catch(()=>{})}catch(e){}
 try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}}
 const ICON={listen:"👂",build:"✍️",bigger:"🐘 ⬆️",smaller:"🐜 ⬇️"};
-function spk(){sayAll(G.ls.map(l=>(G.t==="listen"||G.t==="build")?[W(G.n,l),l]:[A[l][G.t],l]))}
+function spk(){sayAll(G.t==="listen"||G.t==="build"?[[A.en[G.t],"en"],...G.ls.map(l=>[W(G.n,l),l])]:[[A.en[G.t],"en"]])}
 let ac;function beep(f,d,t,ty){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.resume)ac.resume();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
 const sGood=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.18,i*.09));
 const sBad=()=>beep(190,.28,0,"square");
@@ -148,19 +148,19 @@ app.innerHTML=`<div class="top"><button class="ib" id="back">⬅️</button>${do
 spk()}
 function right(){
 if(G.locked)return;G.locked=true;if(!G.wrong)G.ok++;G.done[G.i]=G.wrong?2:1;
-const n=G.n,ii=R(0,3),pr=G.ls.map(l=>PR[l][ii]).join(" • ");
+const n=G.n,ii=R(0,3),pr=PR.tr[ii]+" • "+PR.en[ii];
 sGood();confetti();$("#mas").classList.add("jump");
 document.querySelectorAll(".bub").forEach(b=>{if(+b.dataset.v===G.ans)b.classList.add("win")});
 $("#say").innerHTML=`<div class="big">${pr}</div><div class="w"><span>${n} = ${trW(n)}</span><span>${n} = ${enW(n)}</span></div>`;
-sayAll(G.ls.flatMap(l=>[[PR[l][ii],l],[W(n,l),l]]));
-G.tm=setTimeout(()=>{G.i++;q()},G.ls.length>1?6000:3600)}
+sayAll([[PR.en[ii],"en"],...G.ls.map(l=>[W(n,l),l])]);
+G.tm=setTimeout(()=>{G.i++;q()},G.ls.length>1?6500:4500)}
 function oops(){G.wrong=true;sBad()}
 function pick(t,v){
 if(G.locked)return;
 if(v===G.ans)return right();
 oops();t.classList.add("wrong");const ls=G.ls;
-if(G.t==="listen")sayAll(ls.flatMap(l=>[[A[l].again,l],[W(G.n,l),l]]));
-else sayAll(ls.flatMap(l=>[[W(v,l),l],[A[l].again,l]]))}
+if(G.t==="listen")sayAll([[A.en.again,"en"],...ls.map(l=>[W(G.n,l),l])]);
+else sayAll([...ls.map(l=>[W(v,l),l]),[A.en.again,"en"]])}
 function key(k){
 if(G.locked)return;
 if(k==="s")return spk();
@@ -169,7 +169,7 @@ if(k==="d")G.buf=G.buf.slice(0,-1);else if(G.buf.length<len)G.buf+=k;
 document.querySelectorAll(".slot").forEach((e,i)=>{e.textContent=G.buf[i]||"";e.classList.toggle("fill",!!G.buf[i])});
 if(G.buf.length===len){
 if(G.buf===String(G.n))right();
-else{oops();const sl=$("#slots");sl.classList.add("bad");sayAll(G.ls.flatMap(l=>[[A[l].again,l],[W(G.n,l),l]]));
+else{oops();const sl=$("#slots");sl.classList.add("bad");sayAll([[A.en.again,"en"],...G.ls.map(l=>[W(G.n,l),l])]);
 setTimeout(()=>{sl.classList.remove("bad");G.buf="";document.querySelectorAll(".slot").forEach(e=>{e.textContent="";e.classList.remove("fill")})},650)}}}
 function result(){
 const st=G.ok>=7?3:G.ok>=5?2:1;store.s=store.s||{};store.s[G.L]=Math.max(store.s[G.L]||0,st);save();
@@ -180,7 +180,7 @@ app.innerHTML=`<div class="res"><div class="trophy">🏆</div><h2>${tr}<br><smal
 ${G.L<5?`<button class="rb g" data-a="next">➡️ Sonraki seviye • Next level</button>`:""}
 <button class="rb o" data-a="again">🔁 Tekrar • Again</button><button class="rb" data-a="menu">🏠 Menü • Menu</button></div>`;
 sGood();confetti();setTimeout(confetti,700);
-mode==="en"?say(en,"en"):mode==="tr"?say(tr,"tr"):sayAll([[tr,"tr"],[en,"en"]])}
+say(en,"en")}
 app.addEventListener("click",e=>{
 unlock();const t=e.target.closest("button");if(!t)return;
 if(t.dataset.m){mode=t.dataset.m;store.m=mode;save();return home()}
