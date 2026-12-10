@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Sayı Dünyası</title>
+<meta name="claude:search" content="Sayı Dünyası (Number Land) is a colorful, animated number game for young children. Kids hear numbers in Turkish or English, tap or type them, and compare which is bigger or smaller, across 5 levels from 1 to 9999. It has confetti, bouncing animals, stars and spoken numbers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#d9f0ff;--bg2:#ffe1f0;--card:#fff;--ink:#3b1f6e;--sub:#6b4fa0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1b5e;--bg2:#4a1f5e;--card:#3d2c78;--ink:#fff3c4;--sub:#d9c7ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a1b5e;--bg2:#4a1f5e;--card:#3d2c78;--ink:#fff3c4;--sub:#d9c7ff;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;font-family:ui-rounded,"Nunito","Comic Sans MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;bottom:-70px;opacity:.35;font-weight:900;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-125vh) rotate(25deg)}}
+#app{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:12px 14px 28px}
+.title{text-align:center;margin:8px 0 14px;font-size:clamp(34px,10vw,52px);line-height:1.1;background:linear-gradient(90deg,#ff5252,#ffb300,#43a047,#1e88e5,#8e24aa);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wob 3s ease-in-out infinite}
+.title small{display:block;font-size:.42em;letter-spacing:2px}
+@keyframes wob{50%{transform:rotate(-2deg) scale(1.03)}}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.mode{padding:10px 16px;border-radius:999px;background:var(--card);color:var(--ink);font-size:17px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.mode.on{background:linear-gradient(#ffb300,#ff6f00);color:#fff}
+.levels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lvl{position:relative;min-height:132px;border-radius:26px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 8px 0 rgba(0,0,0,.2);animation:bob 2.6s ease-in-out infinite}
+.lvl:nth-child(2n){animation-delay:.5s}.lvl:nth-child(3n){animation-delay:1s}
+.lvl .em{font-size:44px}.lvl b{font-size:20px}.lvl .rg{font-size:18px;font-weight:800;opacity:.95}.lvl .st{font-size:18px;letter-spacing:2px}
+.c0{background:linear-gradient(#66bb6a,#2e7d32)}.c1{background:linear-gradient(#29b6f6,#1565c0)}.c2{background:linear-gradient(#ffa726,#e65100)}.c3{background:linear-gradient(#ec407a,#ad1457)}.c4{background:linear-gradient(#ab47bc,#4a148c);grid-column:1/-1}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ib{width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--ink);font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.dots{display:flex;gap:6px}
+.dot{width:15px;height:15px;border-radius:50%;background:rgba(0,0,0,.18)}
+.dot.ok{background:#43a047}.dot.meh{background:#ffb300}.dot.cur{background:#fff;outline:3px solid #ff4081;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.mascot{font-size:64px;text-align:center;animation:bob 1.6s ease-in-out infinite;margin-top:6px}
+.mascot.jump{animation:hop .7s}
+@keyframes hop{30%{transform:translateY(-40px) rotate(-10deg) scale(1.2)}60%{transform:translateY(0) rotate(10deg)}}
+#ask{text-align:center;font-size:clamp(22px,6.5vw,30px);margin:4px 0 0}
+.opts{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.bub{flex:1 1 0;min-width:0;min-height:104px;border-radius:30px;color:#fff;font-weight:900;font-size:clamp(28px,9vw,46px);box-shadow:0 8px 0 rgba(0,0,0,.2);animation:bob 2.4s ease-in-out infinite}
+.bub:nth-child(2){animation-delay:.4s}.bub:nth-child(3){animation-delay:.8s}
+.opts.two .bub{min-height:140px;font-size:clamp(36px,12vw,64px)}
+.b0{background:linear-gradient(#ff7043,#e53935)}.b1{background:linear-gradient(#29b6f6,#1e88e5)}.b2{background:linear-gradient(#66bb6a,#2e7d32)}
+.bub.wrong{animation:shake .5s forwards;opacity:.3;pointer-events:none}
+.bub.win{animation:win .8s infinite}
+@keyframes shake{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+@keyframes win{50%{transform:scale(1.12) rotate(3deg)}}
+.slots{display:flex;gap:8px;justify-content:center;margin:18px 0 14px}
+.slot{width:64px;height:88px;border-radius:18px;border:4px solid var(--c);background:rgba(255,255,255,.6);color:var(--c);font-size:48px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.slot.fill{background:var(--c);color:#fff;animation:pop .25s}
+.slots.bad{animation:shake .5s}
+@keyframes pop{50%{transform:scale(1.2)}}
+.p0{--c:#1e88e5}.p1{--c:#43a047}.p2{--c:#fb8c00}.p3{--c:#d81b60}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:320px;margin:0 auto}
+.pad button{height:62px;border-radius:18px;background:var(--card);color:var(--ink);font-size:30px;font-weight:900;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.pad button:active{filter:brightness(.9)}
+#say{min-height:96px;text-align:center;margin-top:14px}
+#say .big{font-size:34px;font-weight:900;color:#e91e63}
+#say .w{font-size:18px;font-weight:700;color:var(--sub);margin-top:4px;line-height:1.4}
+#say .w span{display:block}
+.cf{position:fixed;top:-20px;width:10px;height:15px;z-index:9;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg)}}
+.res{text-align:center;padding-top:20px}
+.trophy{font-size:100px;animation:hop 1.2s infinite}
+.res h2{font-size:34px;margin:8px 0}
+.bigstars{font-size:58px;display:flex;justify-content:center;gap:6px}
+.bigstars span{display:inline-block;animation:pop .6s both}
+.res p{font-size:20px;font-weight:800;color:var(--sub)}
+.rb{display:block;width:100%;margin:12px 0;padding:16px;border-radius:22px;color:#fff;font-size:22px;font-weight:900;background:linear-gradient(#29b6f6,#1565c0);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.rb.g{background:linear-gradient(#66bb6a,#2e7d32)}.rb.o{background:linear-gradient(#ffa726,#e65100)}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<main id="app"></main>
+<script>
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const TRo=["","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"],TRt=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+function trW(n){if(!n)return"sıfır";const s=[],b=Math.floor(n/1000),y=Math.floor(n%1000/100),o=n%100;
+if(b)s.push((b>1?TRo[b]+" ":"")+"bin");if(y)s.push((y>1?TRo[y]+" ":"")+"yüz");
+if(o)s.push((TRt[Math.floor(o/10)]+" "+TRo[o%10]).trim());return s.join(" ")}
+const E1=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],E10=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+function enW(n){if(!n)return"zero";const s=[],b=Math.floor(n/1000),h=Math.floor(n%1000/100),o=n%100;
+if(b)s.push(E1[b]+" thousand");if(h)s.push(E1[h]+" hundred");
+if(o)s.push(o<20?E1[o]:E10[Math.floor(o/10)]+(o%10?"-"+E1[o%10]:""));return s.join(" ")}
+const W=(n,l)=>l==="tr"?trW(n):enW(n);
+const A={tr:{listen:"Hangi sayıyı duydun?",build:"Duyduğun sayıyı yaz",bigger:"Hangisi daha BÜYÜK?",smaller:"Hangisi daha KÜÇÜK?",again:"Tekrar dene"},en:{listen:"Which number did you hear?",build:"Type the number you hear",bigger:"Which is BIGGER?",smaller:"Which is SMALLER?",again:"Try again"}};
+const PR={tr:["Harika!","Bravo!","Süper!","Aferin!"],en:["Great!","Awesome!","Super!","Well done!"]};
+const LV=[{e:"🐣",r:"1 – 10"},{e:"🐶",r:"11 – 99"},{e:"🦊",r:"100 – 999"},{e:"🐼",r:"1000 – 9000"},{e:"🦄",r:"1000 – 9999"}];
+const genNum=L=>L==1?R(1,10):L==2?R(11,99):L==3?(Math.random()<.5?R(1,9)*100:R(101,999)):L==4?(Math.random()<.5?R(1,9)*1000:R(10,99)*100):R(1000,9999);
+function distract(n,k){const s=String(n),set=new Set([n]);let t=0;
+while(set.size<k+1&&t++<200){const d=s.split("");
+if(Math.random()<.4&&d.length>1){const i=R(0,d.length-2);[d[i],d[i+1]]=[d[i+1],d[i]]}else d[R(0,d.length-1)]=String(R(0,9));
+const m=+d.join("");if(String(m).length===s.length&&m>0)set.add(m)}
+while(set.size<k+1)set.add(R(1,Math.max(10,n*2)));set.delete(n);return[...set].slice(0,k)}
+let store={},mode="mix",G=null;
+try{store=JSON.parse(localStorage.getItem("sd")||"{}");mode=store.m||"mix"}catch(e){}
+const save=()=>{try{localStorage.setItem("sd",JSON.stringify(store))}catch(e){}};
+const $=s=>document.querySelector(s),app=$("#app");
+function say(t,l,q){try{const sy=speechSynthesis;if(!q)sy.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=l==="tr"?"tr-TR":"en-US";u.rate=.8;u.pitch=1.1;sy.speak(u)}catch(e){}}
+let ac;function beep(f,d,t,ty){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+(t||0);o.type=ty||"sine";o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.start(s);o.stop(s+d)}catch(e){}}
+const sGood=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.18,i*.09));
+const sBad=()=>beep(190,.28,0,"square");
+function confetti(){const c=["#ff5252","#ffb300","#43a047","#1e88e5","#8e24aa","#ff4081"];
+for(let i=0;i<40;i++){const e=document.createElement("i");e.className="cf";
+e.style.cssText=`left:${R(0,100)}vw;background:${c[i%6]};animation-duration:${R(12,22)/10}s;animation-delay:${R(0,4)/10}s;--dx:${R(-70,70)}px`;
+document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}}
+(function(){const b=$("#bg"),it=["1","2","3","4","5","6","7","8","9","0","🎈","⭐","🌈","🎈"],col=["#e53935","#1e88e5","#43a047","#fb8c00","#8e24aa","#ec407a"];
+for(let i=0;i<18;i++){const s=document.createElement("span");s.textContent=it[i%it.length];
+s.style.cssText=`left:${R(0,95)}%;font-size:${R(28,64)}px;color:${col[i%6]};animation-duration:${R(9,20)}s;animation-delay:-${R(0,18)}s`;b.appendChild(s)}})();
+const stars=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+function home(){
+app.innerHTML=`<h1 class="title">🔢 Sayı Dünyası<small>NUMBER LAND</small></h1>
+<div class="modes">${[["tr","Türkçe"],["en","English"],["mix","Karışık • Mix"]].map(([k,v])=>`<button class="mode ${mode===k?"on":""}" data-m="${k}">${v}</button>`).join("")}</div>
+<div class="levels">${LV.map((x,i)=>`<button class="lvl c${i}" data-l="${i+1}"><span class="em">${x.e}</span><b>Seviye ${i+1} • Level ${i+1}</b><span class="rg">${x.r}</span><span class="st">${stars((store.s||{})[i+1]||0)}</span></button>`).join("")}</div>`}
+function start(L){G={L,i:0,ok:0,done:[],types:["listen","build","bigger","listen","build","smaller","listen","build"]};q()}
+function dots(){return`<div class="dots">${G.types.map((_,i)=>`<span class="dot ${G.done[i]===1?"ok":G.done[i]===2?"meh":i===G.i?"cur":""}"></span>`).join("")}</div>`}
+function q(){
+if(G.i>=8)return result();
+const t=G.t=G.types[G.i],L=G.L,lg=G.lg=mode==="mix"?(Math.random()<.5?"tr":"en"):mode;
+G.wrong=false;G.locked=false;G.buf="";
+let body="",n;
+if(t==="listen"){n=G.n=G.ans=genNum(L);const o=shuf([n,...distract(n,2)]);
+body=`<div class="opts">${o.map((v,i)=>`<button class="bub b${i}" data-v="${v}">${v}</button>`).join("")}</div>`;G.sp=[W(n,lg),lg]}
+else if(t==="build"){n=G.n=G.ans=genNum(L);const s=String(n);
+body=`<div class="slots" id="slots">${[...s].map((_,k)=>`<div class="slot p${s.length-1-k}"></div>`).join("")}</div>
+<div class="pad">${[1,2,3,4,5,6,7,8,9].map(d=>`<button data-k="${d}">${d}</button>`).join("")}<button data-k="d">⌫</button><button data-k="0">0</button><button data-k="s">🔊</button></div>`;G.sp=[W(n,lg),lg]}
+else{let a=genNum(L),b=genNum(L),c=0;while(a===b&&c++<50)b=genNum(L);if(a===b)b=a+1;
+G.ans=t==="bigger"?Math.max(a,b):Math.min(a,b);G.n=G.ans;
+body=`<div class="opts two">${[a,b].map((v,i)=>`<button class="bub b${i?1:0}" style="background:${i?"":"linear-gradient(#ab47bc,#6a1b9a)"}" data-v="${v}">${v}</button>`).join("")}</div>`;G.sp=[A[lg][t],lg]}
+app.innerHTML=`<div class="top"><button class="ib" id="back">⬅️</button>${dots()}<button class="ib" id="spk">🔊</button></div>
+<div class="mascot" id="mas">${LV[L-1].e}</div><h2 id="ask">${A[lg][t]}</h2>${body}<div id="say"></div>`;
+say(...G.sp)}
+function right(){
+if(G.locked)return;G.locked=true;if(!G.wrong)G.ok++;G.done[G.i]=G.wrong?2:1;
+const lg=G.lg,n=G.n,pr=PR[lg][R(0,3)];
+sGood();confetti();$("#mas").classList.add("jump");
+document.querySelectorAll(".bub").forEach(b=>{if(+b.dataset.v===G.ans)b.classList.add("win")});
+$("#say").innerHTML=`<div class="big">${pr}</div><div class="w"><span>${n} = ${trW(n)}</span><span>${n} = ${enW(n)}</span></div>`;
+say(pr,lg);say(W(n,lg),lg,true);
+G.tm=setTimeout(()=>{G.i++;q()},3600)}
+function oops(){G.wrong=true;sBad()}
+function pick(t,v){
+if(G.locked)return;
+if(v===G.ans)return right();
+oops();t.classList.add("wrong");const lg=G.lg;
+if(G.t==="listen"){say(A[lg].again,lg);say(W(G.n,lg),lg,true)}
+else{say(W(v,lg),lg);say(A[lg].again,lg,true)}}
+function key(k){
+if(G.locked)return;
+if(k==="s")return say(...G.sp);
+const len=String(G.n).length;
+if(k==="d")G.buf=G.buf.slice(0,-1);else if(G.buf.length<len)G.buf+=k;
+document.querySelectorAll(".slot").forEach((e,i)=>{e.textContent=G.buf[i]||"";e.classList.toggle("fill",!!G.buf[i])});
+if(G.buf.length===len){
+if(G.buf===String(G.n))right();
+else{oops();const sl=$("#slots");sl.classList.add("bad");const lg=G.lg;say(A[lg].again,lg);say(W(G.n,lg),lg,true);
+setTimeout(()=>{sl.classList.remove("bad");G.buf="";document.querySelectorAll(".slot").forEach(e=>{e.textContent="";e.classList.remove("fill")})},650)}}}
+function result(){
+const st=G.ok>=7?3:G.ok>=5?2:1;store.s=store.s||{};store.s[G.L]=Math.max(store.s[G.L]||0,st);save();
+const tr=["Biraz daha pratik yapalım!","Çok güzel!","Harikasın!"][st-1],en=["Let’s practice more!","Very nice!","You are amazing!"][st-1];
+app.innerHTML=`<div class="res"><div class="trophy">🏆</div><h2>${tr}<br><small style="font-size:.6em;color:var(--sub)">${en}</small></h2>
+<div class="bigstars">${[0,1,2].map(i=>`<span style="animation-delay:${i*.3}s">${i<st?"⭐":"☆"}</span>`).join("")}</div>
+<p>${G.ok} / 8</p>
+${G.L<5?`<button class="rb g" data-a="next">➡️ Sonraki seviye • Next level</button>`:""}
+<button class="rb o" data-a="again">🔁 Tekrar • Again</button><button class="rb" data-a="menu">🏠 Menü • Menu</button></div>`;
+sGood();confetti();setTimeout(confetti,700);
+say(mode==="en"?en:tr,mode==="en"?"en":"tr")}
+app.addEventListener("click",e=>{
+const t=e.target.closest("button");if(!t)return;
+if(t.dataset.m){mode=t.dataset.m;store.m=mode;save();return home()}
+if(t.dataset.l)return start(+t.dataset.l);
+if(t.id==="back"){clearTimeout(G&&G.tm);try{speechSynthesis.cancel()}catch(x){}return home()}
+if(t.id==="spk")return say(...G.sp);
+if(t.dataset.a){const a=t.dataset.a;return a==="menu"?home():start(a==="next"?G.L+1:G.L)}
+if(t.dataset.v!==undefined)return pick(t,+t.dataset.v);
+if(t.dataset.k!==undefined)key(t.dataset.k)});
+home();
+</script>
+</body>
+</html>
